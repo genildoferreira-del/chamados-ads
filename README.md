@@ -3,46 +3,47 @@
 **Estudante:** Genildo da Silva Ferreira
 
 ## 1. Objetivo do Projeto
-Este projeto consiste na estrutura inicial de uma API REST para gerenciamento de chamados de suporte técnico, desenvolvida em Python com o framework **Flask** e gerenciada com a ferramenta **uv**, como parte da Atividade #1 da disciplina. Nesta etapa inicial, a aplicação disponibiliza a rota de verificação de status (`GET /`) para validar o funcionamento do servidor.
 
-## 2. Organização do Repositório
-A estrutura do projeto está organizada da seguinte forma:
+Este projeto consiste em uma API REST para gerenciamento de chamados de suporte técnico em memória, desenvolvida em Python com o framework **Flask** e gerenciada com **uv**, referente à Atividade #2 da disciplina.
 
-- **`app.py`**: código-fonte principal da aplicação Flask e definição da rota inicial.
-- **`pyproject.toml`**: configurações do projeto e declaração das dependências.
-- **`uv.lock`**: registro das versões exatas das dependências instaladas.
-- **`.gitignore`**: arquivos e diretórios ignorados pelo controle de versão (incluindo `.venv/` e `__pycache__/`).
-- **`README.md`**: documentação do projeto, identificação do estudante e instruções de uso.
+## 2. Como Executar a Aplicação
 
-## 3. Instalação das Dependências
-Certifique-se de ter o **uv** instalado em seu ambiente. Na raiz do projeto, execute o comando abaixo para criar o ambiente virtual e instalar as dependências exatamente nas versões definidas no `uv.lock`:
+Na raiz do projeto, sincronize as dependências e inicie o servidor:
 
 ```bash
 uv sync --locked
-```
-
-## 4. Como Executar a Aplicação
-Com as dependências instaladas, inicie o servidor web do Flask na porta `5000` executando o comando abaixo na raiz do projeto:
-
-```bash
 uv run flask --app app run --host=0.0.0.0 --port=5000
 ```
 
-Após executar o comando, o servidor iniciará e ficará disponível em `http://localhost:5000/`. Para encerrar a execução, pressione `Ctrl + C` no terminal.
+O servidor ficará disponível em `http://localhost:5000/`.
 
-## 5. Como Acessar a Rota Inicial e Resposta Esperada
-Com a aplicação em execução, faça uma requisição `GET` para a rota `/` abrindo `http://localhost:5000/` no navegador ou executando no terminal:
+## 3. Endpoints Disponíveis
 
-```bash
-curl -i http://localhost:5000/
-```
+* `GET /` — Verifica se a API está em funcionamento (Status `200`).
+* `POST /chamados` — Cadastra um novo chamado em memória e retorna o objeto criado com `id` e `status: "aberto"` (Status `201`).
+* `GET /chamados` — Lista todos os chamados cadastrados (Status `200`).
+* `GET /chamados/{id}` — Consulta um chamado específico pelo identificador (Status `200` ou `404`).
 
-### Resposta Esperada
-- **Código HTTP:** `200 OK`
-- **Cabeçalho:** `Content-Type: application/json`
-- **Corpo (JSON):**
+## 4. Exemplo de Cadastro (`POST /chamados`)
+
+**Requisição (JSON):**
 ```json
 {
-  "mensagem": "API de chamados em funcionamento"
+  "titulo": "Impressora sem conexão",
+  "descricao": "A impressora do laboratório não aparece na rede.",
+  "solicitante": "Ana",
+  "prioridade": "media"
+}
+```
+
+**Resposta (`201 Created`):**
+```json
+{
+  "id": 1,
+  "titulo": "Impressora sem conexão",
+  "descricao": "A impressora do laboratório não aparece na rede.",
+  "solicitante": "Ana",
+  "prioridade": "media",
+  "status": "aberto"
 }
 ```
