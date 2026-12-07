@@ -29,15 +29,8 @@ swagger_template = {
 
 swagger = Swagger(app, config=swagger_config, template=swagger_template)
 
-"""
-Variáveis para salvar os dados do chamado -- TEMPORÁRIO
-"""
 chamados = []
 proximo_id = 1
-
-"""
-ROTAS da aplicação:
-"""
 
 
 @app.get("/")
@@ -51,9 +44,7 @@ def inicio():
       200:
         description: API de chamados em funcionamento
     """
-    return {
-        "mensagem": "API de chamados em funcionamento"
-    }, 200
+    return {"mensagem": "API de chamados em funcionamento"}, 200
 
 
 @app.post("/chamados")
@@ -105,14 +96,12 @@ def create_chamado():
         if not chamado.get(campo):
             return {"mensagem": f"O campo '{campo}' é obrigatório"}, 400
 
-    # Adiciona o id e o status inicial exigido
     chamado["id"] = proximo_id
     chamado["status"] = "aberto"
 
     chamados.append(chamado)
     proximo_id += 1
 
-    # Retorna direto o chamado criado e o status 201
     return chamado, 201
 
 
@@ -174,6 +163,12 @@ def update_chamado(chamado_id):
         required: true
         schema:
           type: object
+          required:
+            - titulo
+            - descricao
+            - solicitante
+            - prioridade
+            - status
           properties:
             titulo:
               type: string
