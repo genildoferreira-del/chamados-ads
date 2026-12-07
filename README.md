@@ -20,3 +20,7 @@ API REST desenvolvida em Python com Flask e documentada com Flasgger (Swagger 2.
 - `GET /chamados/{id}` - Consulta chamado por ID
 - `PUT /chamados/{id}` - Atualiza chamado existente
 - `DELETE /chamados/{id}` - Remove chamado por ID
+
+## Autor
+
+- **Nome:** Genildo da Silva Ferreira
