@@ -1,0 +1,9 @@
+[project]
+name = "chamados-ads"
+version = "0.1.0"
+description = "API inicial de chamados com Flask"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "flask",
+]
