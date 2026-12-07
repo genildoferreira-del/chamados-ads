@@ -46,4 +46,4 @@ Com a aplicacao em execucao, acesse a documentacao interativa e a especificacao 
 | `GET` | `/chamados` | Lista todos os chamados cadastrados em memoria (`200 OK`) |
 | `GET` | `/chamados/{id}` | Consulta um chamado especifico pelo ID (`200 OK` ou `404 Not Found`) |
 | `PUT` | `/chamados/{id}` | Atualiza os dados de um chamado existente (`200 OK` ou `404 Not Found`) |
-| `DELETE` | `/chamados/{id}` | Remove um chamado pelo ID (`200 OK` ou `404 Not Found`) |
+| `DELETE` | `/chamados/{id}` | Remove um chamado pelo ID (`204 No Content` ou `404 Not Found`) |

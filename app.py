@@ -227,14 +227,14 @@ def delete_chamado(chamado_id):
         required: true
         description: ID do chamado
     responses:
-      200:
-        description: Chamado removido com sucesso
+      204:
+        description: Chamado removido com sucesso (sem corpo)
       404:
         description: Chamado não encontrado
     """
     for indice, chamado in enumerate(chamados):
         if chamado["id"] == chamado_id:
             chamados.pop(indice)
-            return {"mensagem": "Chamado removido com sucesso"}, 200
+            return "", 204
 
     return {"mensagem": "Chamado não encontrado"}, 404
