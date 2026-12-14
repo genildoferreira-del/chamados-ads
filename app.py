@@ -1,11 +1,15 @@
 from pathlib import Path
 from flask import Flask, request
 from flasgger import Swagger
+<<<<<<< HEAD
 from db import get_db, init_app
+=======
+>>>>>>> 2f1c825840993242c8e0b490d5e5d94b817c8cf7
 
 # Cria a instância da aplicação Flask habilitando o suporte à pasta 'instance/'
 app = Flask(__name__, instance_relative_config=True)
 
+<<<<<<< HEAD
 # Define o caminho padrão do arquivo do banco de dados SQLite dentro de 'instance/'
 app.config.from_mapping(
     DATABASE=Path(app.instance_path) / "chamados.sqlite",
@@ -18,6 +22,8 @@ Path(app.instance_path).mkdir(parents=True, exist_ok=True)
 init_app(app)
 
 # Configurações gerais de rotas e arquivos estáticos do Swagger UI (Flasgger)
+=======
+>>>>>>> 2f1c825840993242c8e0b490d5e5d94b817c8cf7
 swagger_config = {
     "headers": [],
     "specs": [
@@ -30,21 +36,38 @@ swagger_config = {
     ],
     "static_url_path": "/flasgger_static",
     "swagger_ui": True,
+<<<<<<< HEAD
     "specs_route": "/apidocs/",  # Endereço web onde a documentação ficará acessível
 }
 
 # Metadados exibidos no cabeçalho da documentação interativa
+=======
+    "specs_route": "/apidocs/",
+}
+
+>>>>>>> 2f1c825840993242c8e0b490d5e5d94b817c8cf7
 swagger_template = {
     "swagger": "2.0",
     "info": {
         "title": "API de Gestão de Chamados",
+<<<<<<< HEAD
         "description": "API REST desenvolvida em Flask com persistência em SQLite.",
+=======
+        "description": "API REST desenvolvida em Flask para gerenciamento de chamados em memória.",
+>>>>>>> 2f1c825840993242c8e0b490d5e5d94b817c8cf7
         "version": "1.0.0",
     },
 }
 
+<<<<<<< HEAD
 # Inicializa o Swagger vinculado à aplicação Flask
 swagger = Swagger(app, config=swagger_config, template=swagger_template)
+=======
+swagger = Swagger(app, config=swagger_config, template=swagger_template)
+
+chamados = []
+proximo_id = 1
+>>>>>>> 2f1c825840993242c8e0b490d5e5d94b817c8cf7
 
 
 @app.get("/")
@@ -58,7 +81,10 @@ def inicio():
       200:
         description: API de chamados em funcionamento
     """
+<<<<<<< HEAD
     # Retorna uma mensagem simples confirmando que o servidor está ativo
+=======
+>>>>>>> 2f1c825840993242c8e0b490d5e5d94b817c8cf7
     return {"mensagem": "API de chamados em funcionamento"}, 200
 
 
@@ -99,6 +125,7 @@ def create_chamado():
       400:
         description: Dados obrigatórios ausentes ou inválidos
     """
+<<<<<<< HEAD
     # Lê o JSON enviado no corpo da requisição sem lançar exceção caso seja inválido
     dados = request.get_json(silent=True)
     if not isinstance(dados, dict):
@@ -117,6 +144,22 @@ def create_chamado():
     solicitante = dados["solicitante"].strip()
     prioridade = dados["prioridade"].strip()
     status = "aberto"
+=======
+    global chamados
+    global proximo_id
+
+    chamado = request.get_json(silent=True)
+    if not chamado:
+        return {"mensagem": "Corpo da requisição inválido ou vazio"}, 400
+
+    campos_obrigatorios = ["titulo", "descricao", "solicitante", "prioridade"]
+    for campo in campos_obrigatorios:
+        if not chamado.get(campo):
+            return {"mensagem": f"O campo '{campo}' é obrigatório"}, 400
+
+    chamado["id"] = proximo_id
+    chamado["status"] = "aberto"
+>>>>>>> 2f1c825840993242c8e0b490d5e5d94b817c8cf7
 
     # Abre a conexão com o SQLite e insere o novo registro usando SQL parametrizado (?)
     db = get_db()
@@ -143,6 +186,11 @@ def create_chamado():
     # Retorna o recurso criado com o código HTTP 201 (Created)
     return novo_chamado, 201
 
+<<<<<<< HEAD
+=======
+    return chamado, 201
+>>>>>>> 2f1c825840993242c8e0b490d5e5d94b817c8cf7
+
 
 @app.get("/chamados")
 def get_chamados():
@@ -155,6 +203,7 @@ def get_chamados():
       200:
         description: Lista de chamados retornada com sucesso
     """
+<<<<<<< HEAD
     # Consulta todos os registros da tabela ordenados pelo ID
     db = get_db()
     linhas = db.execute(
@@ -163,6 +212,8 @@ def get_chamados():
 
     # Converte cada objeto sqlite3.Row em um dicionário Python serializável em JSON
     chamados = [dict(linha) for linha in linhas]
+=======
+>>>>>>> 2f1c825840993242c8e0b490d5e5d94b817c8cf7
     return chamados, 200
 
 
@@ -185,6 +236,7 @@ def get_chamado_by_id(chamado_id):
       404:
         description: Chamado não encontrado
     """
+<<<<<<< HEAD
     # Busca um único chamado filtrando pelo ID informado na URL
     db = get_db()
     linha = db.execute(
@@ -197,6 +249,14 @@ def get_chamado_by_id(chamado_id):
         return {"mensagem": "Chamado não encontrado"}, 404
 
     return dict(linha), 200
+
+=======
+    for chamado in chamados:
+        if chamado["id"] == chamado_id:
+            return chamado, 200
+
+    return {"mensagem": "Chamado não encontrado"}, 404
+>>>>>>> 2f1c825840993242c8e0b490d5e5d94b817c8cf7
 
 
 @app.put("/chamados/<int:chamado_id>")
@@ -247,6 +307,7 @@ def update_chamado(chamado_id):
       404:
         description: Chamado não encontrado
     """
+<<<<<<< HEAD
     # Valida se o corpo da requisição é um JSON válido
     dados = request.get_json(silent=True)
     if not isinstance(dados, dict):
@@ -293,6 +354,23 @@ def update_chamado(chamado_id):
     return chamado_atualizado, 200
 
 
+=======
+    dados = request.get_json(silent=True)
+    if not dados:
+        return {"mensagem": "Corpo da requisição inválido ou vazio"}, 400
+
+    for indice, chamado in enumerate(chamados):
+        if chamado["id"] == chamado_id:
+            for campo in ["titulo", "descricao", "solicitante", "prioridade", "status"]:
+                if campo in dados and dados[campo] is not None:
+                    chamados[indice][campo] = dados[campo]
+
+            return chamados[indice], 200
+
+    return {"mensagem": "Chamado não encontrado"}, 404
+
+
+>>>>>>> 2f1c825840993242c8e0b490d5e5d94b817c8cf7
 @app.delete("/chamados/<int:chamado_id>")
 def delete_chamado(chamado_id):
     """
@@ -312,6 +390,7 @@ def delete_chamado(chamado_id):
       404:
         description: Chamado não encontrado
     """
+<<<<<<< HEAD
     # Executa a exclusão do registro correspondente ao ID informado
     db = get_db()
     cursor = db.execute(
@@ -331,3 +410,11 @@ def delete_chamado(chamado_id):
 # Permite iniciar o servidor diretamente executando 'python app.py'
 if __name__ == "__main__":
     app.run(debug=True)
+=======
+    for indice, chamado in enumerate(chamados):
+        if chamado["id"] == chamado_id:
+            chamados.pop(indice)
+            return "", 204
+
+    return {"mensagem": "Chamado não encontrado"}, 404
+>>>>>>> 2f1c825840993242c8e0b490d5e5d94b817c8cf7
