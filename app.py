@@ -1,5 +1,5 @@
 from pathlib import Path
-from flask import Flask, request
+from flask import Flask, request , jsonify
 from flasgger import Swagger
 from db import get_db, init_app
 
